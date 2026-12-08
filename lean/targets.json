@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-091307-2439-HannaA391810FirstZero",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 5$, let $q=\\operatorname{prime}(\\pi(n)+1)$ be the least prime strictly greater than $n$. Is $q$ the first zero in row $n$ of A391810? Equivalently, do the following conditions hold for every such $n$?\n\n$$q\\le B_n,\\qquad T(n,q)=0,\\qquad T(n,k)\\ne 0\\quad\\text{for every integer }0\\le k<q.$$",
+          "title": "Hanna’s first zero in each Laurent row of OEIS A391810, Comment (C.11)",
+          "value": "The conjecture would determine the least column with zero coefficient in every row from row 5 onward. It asks for uniform nonvanishing before the next prime, where Corollary 4 of Ma and Zhang supplies a zero."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 5$，令 $q=\\operatorname{prime}(\\pi(n)+1)$ 为严格大于 $n$ 的最小素数。A391810 第 $n$ 行的首个零系数是否位于第 $q$ 列？等价地，以下条件是否对每个这样的 $n$ 成立？\n\n$$q\\le B_n,\\qquad T(n,q)=0,\\qquad \\text{对每个满足 }0\\le k<q\\text{ 的整数 }k,\\quad T(n,k)\\ne 0.$$",
+          "title": "Hanna 的 OEIS A391810 Laurent 行首个零系数猜想（评论 C.11）",
+          "value": "该猜想将确定从第 5 行起每一行中系数为零的最小列下标。Ma 与 Zhang 的推论 4 给出下一素数处的零系数，猜想还要求此前的每一列都非零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A391810 revision 39, COMMENT (C.11), second clause, “the first zero in row n”. The row-range COMMENT and FORMULA (1) fix the inclusive column range and the signed coefficient convention.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna added both clauses of (C.11) in revision 22 on 22 December 2025. Haobo Ma and Wenlin Zhang proved the companion vanishing clause in Corollary 4 of version 4 and identified earlier-column nonvanishing as open. The fixed TrureTuring sources establish the Laurent coefficient bridge, row support, and signed divisor formula.",
+        "revision": "7ea59b2f87831f0d3a40fbb5823a091a7fce1dc3",
+        "sha256": "fcee269003806f9b44ae36469c6fdcf16136b3c725afab1ea36f198df118955d"
+      },
+      "state": "preparing",
+      "target_digest": "0883d187b30ce9f5ba04eb33e88bbb0f111c306c9d16489e7f16363a6b18169e"
+    }
+  }
 }

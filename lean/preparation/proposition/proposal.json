@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "T(n,k)=[x^{-k}]S_n(x)",
+      "id": "signed-laurent-coefficient",
+      "lean_fragment": "∑ᶠ j : ℤ, (monomial j * (1 - monomial j) ^ ((n : ℤ) + j)).coeff (-(k : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B_n=\\left\\lfloor (n+1)/2\\right\\rfloor^2",
+      "id": "inclusive-row-bound",
+      "lean_fragment": "((n + 1) / 2)^2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the least prime strictly greater than $n$",
+      "id": "least-prime-above-row",
+      "lean_fragment": "Nat.nth Nat.Prime (Nat.primeCounting n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "q\\le B_n,\\qquad T(n,q)=0",
+      "id": "zero-in-row",
+      "lean_fragment": "q ≤ HannaA391810.rowBound n ∧\n      HannaA391810.T n q = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(n,k)\\ne 0\\quad\\text{for every integer }0\\le k<q",
+      "id": "earlier-columns",
+      "lean_fragment": "∀ k : ℕ, k < q → HannaA391810.T n k ≠ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7ea59b2f87831f0d3a40fbb5823a091a7fce1dc3",
+  "reading": {
+    "en": {
+      "contribution": "Comment (C.11) asks whether the least prime strictly above each row index n ≥ 5 is the first zero of that row, with columns numbered from zero.",
+      "credit": "Paul D. Hanna introduced the claim in OEIS A391810 revision 22 on 22 December 2025. Revision 39 retains it. Haobo Ma and Wenlin Zhang proved the vanishing at the next prime in version 4, Corollary 4, and left first-zero minimality open.",
+      "motivation": "Hanna's Laurent rows contain signed coefficients, and locating their least zero requires checking each column before the next prime.",
+      "statement": "For every integer $n\\ge 5$, let $q=\\operatorname{prime}(\\pi(n)+1)$ be the least prime strictly greater than $n$. Is $q$ the first zero in row $n$ of A391810? Equivalently, do the following conditions hold for every such $n$?\n\n$$q\\le B_n,\\qquad T(n,q)=0,\\qquad T(n,k)\\ne 0\\quad\\text{for every integer }0\\le k<q.$$",
+      "title": "Hanna’s first zero in each Laurent row of OEIS A391810, Comment (C.11)"
+    },
+    "zh": {
+      "contribution": "评论 (C.11) 询问对每个 n ≥ 5，严格大于 n 的最小素数是否给出第 n 行的首个零系数。列下标从零起算。",
+      "credit": "Paul D. Hanna 在 2025 年 12 月 22 日的 OEIS A391810 第 22 版加入此猜想，第 39 版保留。Haobo Ma 和 Wenlin Zhang 在第 4 版推论 4 证明了下一素数处为零，首零位置仍是该文的开放问题。",
+      "motivation": "Hanna 的 Laurent 行由带符号的系数组成。确定首个零系数的位置需要核查下一素数之前的各列。",
+      "statement": "对每个整数 $n\\ge 5$，令 $q=\\operatorname{prime}(\\pi(n)+1)$ 为严格大于 $n$ 的最小素数。A391810 第 $n$ 行的首个零系数是否位于第 $q$ 列？等价地，以下条件是否对每个这样的 $n$ 成立？\n\n$$q\\le B_n,\\qquad T(n,q)=0,\\qquad \\text{对每个满足 }0\\le k<q\\text{ 的整数 }k,\\quad T(n,k)\\ne 0.$$",
+      "title": "Hanna 的 OEIS A391810 Laurent 行首个零系数猜想（评论 C.11）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-091307-2439-HannaA391810FirstZero",
+  "review_scope": {
+    "boundary_cases": "Row 5 is included and has next prime 7 within B_5 = 9. Column zero is included in the minimality check. Membership imposes the inclusive bound q ≤ B_n.",
+    "correspondence": {
+      "conclusion": "For all such rows the least prime q strictly above n belongs to the row, has coefficient zero, and every smaller column has a nonzero coefficient.",
+      "correspondence": "The natural binders encode the nonnegative row and column indices. LaurentSeries ℚ and integer powers give the same formal coefficients. The target uses the zero-based Mathlib prime enumeration and spells out membership and minimality.",
+      "definitions": "T(n,k) is the signed coefficient at exponent −k from the formal bilateral Laurent sum at zero. The column endpoint is B_n = floor((n+1)/2)^2. The next prime is prime(π(n)+1) in the source's one-based indexing.",
+      "hypotheses": "n is an integer at least 5. Columns are integers from 0 through B_n, inclusive. The bilateral coefficient definition applies to every positive integer row.",
+      "reviewer": "site-review-oXFt6-MeXRzRbbQI6B99YaL-TETpLMNX4EBpJCdPFz4",
+      "scope": "This covers the first-zero assertion of C.11. The companion equality is a consequence, with a separate release covering that equality. C.1–C.10 and formulas (2)–(6) concern individual coefficients, endpoints or row sums and moments.",
+      "source_statement": "OEIS A391810 revision 39, COMMENT (C.11), second clause. NAME, the preceding row-range COMMENT and FORMULA (1) fix the coefficient and column indexing."
+    },
+    "dependencies": "The frozen Lean file imports three Mathlib modules. At TrureTuring 319003fd4fb142c40fd66dcc33ac1295944461b1, HannaLaurentRowSums.series_coefficient and row_degree justify the Laurent coefficient and the row bound, and HannaLaurentDivisorFormula.divisor_formula proves the next-prime vanishing used in the comparison.",
+    "domains": "Natural indices n and k within the original row and column conditions, integer outer Laurent indices and powers, and rational coefficients for the Laurent-series computation.",
+    "nonvacuity": "There is a least prime above every n. For n = 5 or 6 the next prime is 7, while for n ≥ 7 Bertrand's postulate bounds it by 2n ≤ B_n. Thus every admissible row contains the specified column.",
+    "preparer": "site-publication-7ea59b2f87831f0d3a40fbb5823a091a7fce1dc3",
+    "reviewer": "site-review-oXFt6-MeXRzRbbQI6B99YaL-TETpLMNX4EBpJCdPFz4",
+    "source_sha256": "fcee269003806f9b44ae36469c6fdcf16136b3c725afab1ea36f198df118955d",
+    "target_digest": "0883d187b30ce9f5ba04eb33e88bbb0f111c306c9d16489e7f16363a6b18169e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A391810 revision 39, COMMENT (C.11), second clause, “the first zero in row n”. The row-range COMMENT and FORMULA (1) fix the inclusive column range and the signed coefficient convention.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna added both clauses of (C.11) in revision 22 on 22 December 2025. Haobo Ma and Wenlin Zhang proved the companion vanishing clause in Corollary 4 of version 4 and identified earlier-column nonvanishing as open. The fixed TrureTuring sources establish the Laurent coefficient bridge, row support, and signed divisor formula.",
+    "revision": "7ea59b2f87831f0d3a40fbb5823a091a7fce1dc3",
+    "sha256": "fcee269003806f9b44ae36469c6fdcf16136b3c725afab1ea36f198df118955d"
+  },
+  "source_digest": "fcee269003806f9b44ae36469c6fdcf16136b3c725afab1ea36f198df118955d",
+  "sources": {
+    "README.md": {
+      "sha256": "fcee269003806f9b44ae36469c6fdcf16136b3c725afab1ea36f198df118955d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.LaurentSeries\nimport Mathlib.RingTheory.HahnSeries.Summable\nimport Mathlib.NumberTheory.PrimeCounting\n\nopen scoped BigOperators\n\n/-- The coefficient of x^(-k) in Hanna's bilateral Laurent series, expanded at zero.\nFor n > 0 only finitely many outer indices contribute to this coefficient. -/\nnoncomputable def HannaA391810.T (n k : ℕ) : ℚ :=\n  let monomial (j : ℤ) : LaurentSeries ℚ := HahnSeries.single j 1\n  ∑ᶠ j : ℤ, (monomial j * (1 - monomial j) ^ ((n : ℤ) + j)).coeff (-(k : ℤ))\n\n/-- The last column of row n, with the coefficient of x^0 at column zero. -/\ndef HannaA391810.rowBound (n : ℕ) : ℕ := ((n + 1) / 2)^2\n\n/-- The least prime strictly greater than n. Mathlib numbers primes from zero. -/\nnoncomputable def HannaA391810.nextPrime (n : ℕ) : ℕ :=\n  Nat.nth Nat.Prime (Nat.primeCounting n)\n\n/-- A391810 (C.11), second clause. The next prime after n is the first zero in row n. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 5 ≤ n →\n    let q := HannaA391810.nextPrime n\n    q ≤ HannaA391810.rowBound n ∧\n      HannaA391810.T n q = 0 ∧\n      ∀ k : ℕ, k < q → HannaA391810.T n k ≠ 0\n",
+    "state": "preparing",
+    "target_digest": "0883d187b30ce9f5ba04eb33e88bbb0f111c306c9d16489e7f16363a6b18169e"
+  },
+  "target_id": "proposition"
+}

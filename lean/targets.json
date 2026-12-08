@@ -24,6 +24,30 @@
           "value": "该猜想将确定从第 5 行起每一行中系数为零的最小列下标。Ma 与 Zhang 的推论 4 给出下一素数处的零系数，猜想还要求此前的每一列都非零。"
         }
       },
+      "review": {
+        "boundary_cases": "Row 5 is included and has next prime 7 within B_5 = 9. Column zero is included in the minimality check. Membership imposes the inclusive bound q ≤ B_n.",
+        "correspondence": {
+          "conclusion": "For all such rows the least prime q strictly above n belongs to the row, has coefficient zero, and every smaller column has a nonzero coefficient.",
+          "correspondence": "The natural binders encode the nonnegative row and column indices. LaurentSeries ℚ and integer powers give the same formal coefficients. The target uses the zero-based Mathlib prime enumeration and spells out membership and minimality.",
+          "definitions": "T(n,k) is the signed coefficient at exponent −k from the formal bilateral Laurent sum at zero. The column endpoint is B_n = floor((n+1)/2)^2. The next prime is prime(π(n)+1) in the source's one-based indexing.",
+          "hypotheses": "n is an integer at least 5. Columns are integers from 0 through B_n, inclusive. The bilateral coefficient definition applies to every positive integer row.",
+          "reviewer": "site-review-oXFt6-MeXRzRbbQI6B99YaL-TETpLMNX4EBpJCdPFz4",
+          "scope": "This covers the first-zero assertion of C.11. The companion equality is a consequence, with a separate release covering that equality. C.1–C.10 and formulas (2)–(6) concern individual coefficients, endpoints or row sums and moments.",
+          "source_statement": "OEIS A391810 revision 39, COMMENT (C.11), second clause. NAME, the preceding row-range COMMENT and FORMULA (1) fix the coefficient and column indexing."
+        },
+        "dependencies": "The frozen Lean file imports three Mathlib modules. At TrureTuring 319003fd4fb142c40fd66dcc33ac1295944461b1, HannaLaurentRowSums.series_coefficient and row_degree justify the Laurent coefficient and the row bound, and HannaLaurentDivisorFormula.divisor_formula proves the next-prime vanishing used in the comparison.",
+        "domains": "Natural indices n and k within the original row and column conditions, integer outer Laurent indices and powers, and rational coefficients for the Laurent-series computation.",
+        "evidence": {
+          "audit_sha256": "be25a9a9daedea444b050bd7906e2f152e6ac4a8f741133009cbf99c65da55a5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "884b5b811cde44cbce6ab077b362e43fed96fe8ec3880a97e5be8a0c4735b8ba"
+        },
+        "nonvacuity": "There is a least prime above every n. For n = 5 or 6 the next prime is 7, while for n ≥ 7 Bertrand's postulate bounds it by 2n ≤ B_n. Thus every admissible row contains the specified column.",
+        "preparer": "site-publication-7ea59b2f87831f0d3a40fbb5823a091a7fce1dc3",
+        "reviewer": "site-review-oXFt6-MeXRzRbbQI6B99YaL-TETpLMNX4EBpJCdPFz4",
+        "source_sha256": "fcee269003806f9b44ae36469c6fdcf16136b3c725afab1ea36f198df118955d",
+        "target_digest": "0883d187b30ce9f5ba04eb33e88bbb0f111c306c9d16489e7f16363a6b18169e"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "7ea59b2f87831f0d3a40fbb5823a091a7fce1dc3",
         "sha256": "fcee269003806f9b44ae36469c6fdcf16136b3c725afab1ea36f198df118955d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0883d187b30ce9f5ba04eb33e88bbb0f111c306c9d16489e7f16363a6b18169e"
     }
   }

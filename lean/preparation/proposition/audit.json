@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Column k = 0 selects the constant term and k > 0 selects negative exponents. Both positive and negative j are included, even when n + j < 0.",
+      "clause": "signed-laurent-coefficient",
+      "conclusion": "SummableFamily.coeff_hsum takes the coefficient by summing the individual coefficients. The sum is the finite-support finsum in HannaA391810.T, so it exactly reproduces [x^(−k)]S_n(x). The pinned series_coefficient theorem also identifies this rational value with the integer row entry embedded in ℚ.",
+      "definitions": "HahnSeries.single j 1 is x^j in the formal Laurent field over ℚ. Multiplying by the integer power (1 − x^j)^(n+j) gives the jth summand of Formula (1), and coeff (−k) selects its signed contribution to column k.",
+      "dependencies": "At the pinned TrureTuring revision, HannaLaurentRowSums.summand_order, coefficient_finite and family justify summability. Independently compiled hannaC11_coefficient and hannaC11_row_entry identify the frozen coefficient with the formal sum and the integer row entry.",
+      "hypotheses": "At j = 0 the power has positive exponent n and the base is 1 − 1 = 0, so the summand vanishes. At j ≠ 0 the monomials 1 and x^j have distinct exponents, so 1 − x^j is invertible in the Laurent field when a negative power requires its inverse.",
+      "nonvacuity": "For j > 0 the summand has lowest exponent j. For j < 0 the lowest exponent is j(j+n+1). These orders grow without bound in their respective tails and are bounded below for fixed n, so only finitely many indices can contribute to any given coefficient and the formal Laurent sum exists.",
+      "quantifiers": "For each integer n ≥ 1 and each natural column k, the coefficient at exponent −k is summed over all integer outer indices j. Every target row satisfies n ≥ 1 because its guard is n ≥ 5.",
+      "scope_and_credit": "Hanna's OEIS NAME and Formula (1) define the row. Ma and Zhang's v4 Lemma 1 derives its finite polynomial. The coefficient bridge verifies the representation used in C.11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The original row contains both k = 0 and k = B_n, so q = B_n satisfies the bound. At k > B_n the coefficient vanishes by the degree bound, and such a column lies outside the original row.",
+      "clause": "inclusive-row-bound",
+      "conclusion": "The predicate k ≤ rowBound n on natural columns encodes 0 ≤ k ≤ B_n. This restricts the set of eligible zero columns to exactly the printed row, even though the Laurent coefficient remains defined beyond it.",
+      "definitions": "The row-range COMMENT and Formula (1) use B_n = floor((n+1)/2)^2. With n natural, Lean's division by 2 computes the integer floor and squaring that quotient gives precisely B_n.",
+      "dependencies": "HannaLaurentRowSums.row_degree bounds the degree of the integer row polynomial by B_n, and series_coefficient identifies the relevant Laurent coefficients. The independent hannaC11_outside_row check combines them to obtain vanishing for k > B_n.",
+      "hypotheses": "The source defines underlying rows for n ≥ 1. The C.11 guard n ≥ 5 implies that lower bound and leaves the original inclusive column convention in force.",
+      "nonvacuity": "For n ≥ 5, n+1 ≥ 6, so floor((n+1)/2) ≥ 3 and B_n ≥ 9. The domain contains its constant column and its upper boundary, with B_5 = 9 in the first admissible row.",
+      "quantifiers": "For each row n, the OEIS range admits every integer k with 0 ≤ k ≤ B_n. Within the n ≥ 5 target, every such k has a natural representative and conversely a natural k ≤ rowBound n belongs to the printed row.",
+      "scope_and_credit": "The inclusive row convention comes from Hanna's OEIS entry. Ma and Zhang's v4 Lemma 1 works with the same endpoint for the finite row polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the first admissible row n = 5, the three counted primes are 2, 3 and 5. The prime of zero-based index 3 is 7, and the count remains three at row 6.",
+      "clause": "least-prime-above-row",
+      "conclusion": "The leastness and strict inequality established in hannaC11_next_prime identify Nat.nth Nat.Prime (Nat.primeCounting n) with the source's prime(π(n)+1).",
+      "definitions": "Mathlib's Nat.primeCounting n counts primes at most n. If that count is m, the primes at most n occupy indices 0 through m−1 in Nat.nth Nat.Prime, so the prime with index m is the first strictly larger prime. This is index m+1 in Hanna's one-based notation.",
+      "dependencies": "The independently compiled hannaC11_next_prime uses Mathlib's prime_nth_prime, le_nth_count and monotonicity of counting and enumeration to establish primality, the strict lower bound and leastness.",
+      "hypotheses": "The count includes n when n itself is prime. As a result the next prime is strictly above n throughout the C.11 range.",
+      "nonvacuity": "The primes are infinite, so there is a prime at index π(n) for every finite n and a prime strictly above every admitted row.",
+      "quantifiers": "For every n ≥ 5, q is prime, n < q, and q ≤ p for every prime p with n < p. This fixes one q independently for each row.",
+      "scope_and_credit": "Hanna's two C.11 clauses share this choice of q. The frozen claim begins at n = 5 just as the original first-zero assertion does.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 5 and n = 6, q = 7 ≤ B_n = 9. For n ≥ 7 write m = floor((n+1)/2). Then m ≥ 4 and n ≤ 2m, so 2n ≤ 4m ≤ m² = B_n. Bertrand's postulate gives a prime above n and at most 2n, and leastness gives q ≤ 2n.",
+      "clause": "zero-in-row",
+      "conclusion": "For prime q > n the allowed divisors h of q with h ≤ n consist solely of h = 1. The signed divisor formula reduces T(n,q) to (−1)^(q−1) C(n−1,q−1). It vanishes because q−1 > n−1, establishing the coefficient part of membership.",
+      "definitions": "A member of the source row's zero set is a natural column k satisfying k ≤ B_n and [x^(−k)]S_n(x) = 0. The frozen conjunction gives exactly those membership conditions at k = q.",
+      "dependencies": "hannaC11_next_prime_in_row uses Mathlib's Bertrand theorem and the endpoint arithmetic. hannaC11_prime_coefficient_zero uses the pinned HannaLaurentDivisorFormula.divisor_formula and the coefficient bridge against the frozen Target.",
+      "hypotheses": "The row bound uses n ≥ 5. The vanishing calculation requires n ≥ 1 and a prime q > n, which follow from the guard and the definition of nextPrime.",
+      "nonvacuity": "The row-bound and vanishing arguments give an actual member q of the zero-column set in each admissible row. Thus the first-zero assertion concerns minimality in a nonempty finite set.",
+      "quantifiers": "For each n ≥ 5, the single q selected by nextPrime must satisfy q ≤ B_n and T(n,q) = 0 in the same row.",
+      "scope_and_credit": "Hanna proposed the next-prime equality in the first clause of C.11. Ma and Zhang's v4 Corollary 4 proves the equality for every prime q > n and n ≥ 1. The independently compiled bound confirms that the next-prime zero used in Hanna's second clause lies inside the printed row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The implication includes k = 0, whose coefficient is −1 by the constant term of the signed divisor formula. The column q itself is governed by the equality T(n,q) = 0. The last column tested for nonvanishing is q−1.",
+      "clause": "earlier-columns",
+      "conclusion": "If all k < q have nonzero coefficient, each member of Z_n is ≥ q, so the conjunction makes q its least element. Conversely, if q is its least element, a k < q with coefficient zero would satisfy k ≤ B_n and belong to Z_n, forcing q ≤ k and contradicting k < q.",
+      "definitions": "Let Z_n be the set of natural k with k ≤ B_n and T(n,k) = 0. The first zero is the least member of Z_n in the column order.",
+      "dependencies": "Independent compilation of hannaC11_iff_isLeast checks both directions against wishpool_target_prop. review_constant_column and review_first_zero_iff_positive_columns establish the exact reduction to the positive-column assertion.",
+      "hypotheses": "The guard n ≥ 5 and the choice of q come from C.11. The conjunction supplies q ∈ Z_n and the bound needed to test any smaller k as an original row column.",
+      "nonvacuity": "Since q > n ≥ 5, the quantified interval contains positive columns as well as k = 0. With row membership, prime-column vanishing and the constant term established, the unresolved condition is nonvanishing for every n ≥ 5 and 0 < k < q.",
+      "quantifiers": "For every n ≥ 5, the target quantifies over each natural k < q. Because q ≤ B_n, all those k are in the printed row, and this gives every original integer column 0 ≤ k < q.",
+      "scope_and_credit": "This is the minimality in Hanna's second clause of C.11. The paragraph after Ma and Zhang's v4 Corollary 4 expressly leaves it open and gives finite checks for 5 ≤ n ≤ 79. The independently reproduced checks cover those 75 rows.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "884b5b811cde44cbce6ab077b362e43fed96fe8ec3880a97e5be8a0c4735b8ba",
+  "repository": "lean4human/L4H-20261208-091307-2439-HannaA391810FirstZero",
+  "reviewer_operation": "site-review-oXFt6-MeXRzRbbQI6B99YaL-TETpLMNX4EBpJCdPFz4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Paul D. Hanna inserted both clauses of C.11 in OEIS A391810 revision 22 on 22 December 2025. The NAME, row-range COMMENT, C.11 and Formula (1) of revision 39 fix the bilateral Laurent row, the inclusive interval 0 ≤ k ≤ B_n, the guard n ≥ 5, and the least prime q strictly above n. In the frozen bilingual publication and Target.lean, the natural indices preserve the full source intervals. For each such n, taking q to be the first zero forces q ≤ B_n and T(n,q) = 0. Those two facts ensure that every natural k < q belongs to the row, so excluding a zero at each such k is equivalent to q being the least member of the set of zero columns. The independent Lean theorem hannaC11_iff_isLeast proves both directions. Ma and Zhang, note v4, Corollary 4, establish only the vanishing part by reducing the divisor sum for prime q > n to the zero binomial coefficient C(n − 1, q − 1). Their following paragraph leaves the universal earlier-column assertion open and reports checks of rows 5 through 79. The target therefore retains every condition of Hanna's second clause, including its unresolved minimality.",
+  "source_digest": "fcee269003806f9b44ae36469c6fdcf16136b3c725afab1ea36f198df118955d",
+  "target_id": "proposition"
+}
